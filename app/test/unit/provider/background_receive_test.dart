@@ -21,6 +21,9 @@ import '../../mocks.mocks.dart';
 class _Persistence extends MockPersistenceService {
   @override
   bool isBackgroundReceive() => true;
+
+  @override
+  bool getAlwaysOnTop() => false;
 }
 
 class _RecordingController extends ReceiveController {
@@ -89,7 +92,7 @@ void main() {
   HttpServerPrepareUploadEvent request({String? message}) => HttpServerPrepareUploadEvent(
     sessionId: 'current',
     ip: '192.0.2.1',
-    certFingerprint: 'sender',
+    senderFingerprint: 'sender',
     info: const RegisterDtoV2(alias: 'Sender', version: '2.1', fingerprint: 'sender', port: 53317, protocol: ProtocolType.https, download: false),
     files: {'file': FileDto(id: 'file', fileName: 'hello.txt', size: BigInt.from(5), fileType: 'text/plain', preview: message)},
   );
